@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Task Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>Smart Task Analyzer</h1>
+
+  <!-- INPUT FORM -->
+  <div class="card">
+    <h3>Add Task</h3>
+
+    <input type="text" id="title" placeholder="Title">
+    <input type="date" id="due_date">
+    <input type="number" id="estimated_hours" placeholder="Estimated Hours">
+    <input type="number" id="importance" min="1" max="10" placeholder="Importance 1-10">
+    <input type="text" id="dependencies" placeholder="Dependencies (comma separated IDs)">
+    <button onclick="addTask()">Add Task</button>
+  </div>
+
+  <!-- BULK JSON INPUT -->
+  <div class="card">
+    <h3>Or Paste JSON Tasks</h3>
+    <textarea id="jsonInput" placeholder='[{"title":"Fix bug","due_date":"2025-11-30","estimated_hours":3,"importance":8,"dependencies":[]}]'></textarea>
+  </div>
+
+  <!-- STRATEGY SELECT -->
+  <div class="card">
+    <h3>Sorting Strategy</h3>
+    <select id="strategy">
+      <option value="smart_balance">Smart Balance</option>
+      <option value="fastest_wins">Fastest Wins</option>
+      <option value="high_impact">High Impact</option>
+      <option value="deadline_driven">Deadline Driven</option>
+    </select>
+
+    <button onclick="analyzeTasks()">Analyze Tasks</button>
+  </div>
+
+  <!-- OUTPUT -->
+  <div class="card">
+    <h3>Results</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Due</th>
+          <th>Hours</th>
+          <th>Importance</th>
+          <th>Score</th>
+          <th>Reason</th>
+        </tr>
+      </thead>
+      <tbody id="output"></tbody>
+    </table>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
